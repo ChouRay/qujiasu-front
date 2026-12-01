@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <div v-if="selectedProduct" class="dialog-content">
+    <div class="dialog-content">
       <!-- 产品信息摘要 -->
       <div class="product-summary"></div>
       <el-form :model="formData" :rules="formRules" ref="formRef" label-width="100px" size="default">
@@ -544,11 +544,16 @@ const selectVersion = (catalog: ProductCatalogVO) => {
   emit('update:selectedCatalogId', catalog.id ?? null)
 }
 
-// 选择套餐：选中元数据节点，并清空已选产品
+// 选择套餐：选中元数据节点，并默认选中第一个时长
 const selectPackage = (metadata: ProductCatalogMetadataVO) => {
   if (metadata.id === selectedMetadata.value?.id) return
   selectedMetadata.value = metadata
-  selectedProduct.value = null
+  const firstProduct = metadata.products?.[0] || null
+  if (firstProduct) {
+    applyProductSelection(firstProduct)
+  } else {
+    selectedProduct.value = null
+  }
 }
 
 // 应用产品选择：重置表单

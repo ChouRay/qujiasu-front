@@ -181,7 +181,7 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { WarningFilled, CircleCheckFilled } from '@element-plus/icons-vue'
-import { getProductCatelog } from '@/api/product'
+import { getProductMetadata } from '@/api/product'
 import { requestRenew } from '@/api/order'
 import type { ProductItem } from '@/types/product'
 import type { SubscriptionVO } from '@/types/packages'
@@ -316,10 +316,8 @@ const fetchProducts = async () => {
 
   loading.value = true
   try {
-    const catalogs = await getProductCatelog()
-    const metadata = catalogs
-      .flatMap(c => c.metadataList || [])
-      .find(m => m.id === props.subscription.metadataId)
+    const metadata = await getProductMetadata(props.subscription.metadataId)   
+    console.log(metadata)
     const products = metadata?.products || []
     formData.value.productList = products.filter(p => p.status === 'ENABLED')
 
