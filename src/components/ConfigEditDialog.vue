@@ -37,7 +37,7 @@
         <el-checkbox-group v-model="selectedLocations">
           <div v-for="location in locationList" :key="location.id" style="margin-bottom: 8px">
             <el-checkbox :label="location.id" :disabled="location.isEnable !== 1">
-              {{ location.cname }} [{{ location.lineNum }}]
+              {{ location.cname }} [{{ location.allocatableLineNum }}]
             </el-checkbox>
           </div>
         </el-checkbox-group>
@@ -153,11 +153,10 @@ const loadLocations = async (gameId: number) => {
   try {
     const params = {metadataId: props.metadataId, gameId:gameId};
     const locations = await requestLocations(params)
-    if (Array.isArray(locations)) {
-      // 过滤：只有当 province.isEnable == 1 且 cities 不为空时，才将 cities 加入 locationList
+    if (Array.isArray(locations)) {      
       const enabledLocations: City[] = []
       locations.forEach((province: Province) => {
-        if (province.isEnable === 1 && province.cities && province.cities.length > 0) {
+        if (province.cities && province.cities.length > 0) {
           province.cities.forEach((city: City) => {
             enabledLocations.push(city)
             selectedCities.value.forEach((cityId: number) => {

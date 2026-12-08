@@ -5,7 +5,7 @@ const getBaseUrl = (): string => {
   if (process.env.NODE_ENV === 'production') {
     return 'https://api.qujiasu.com';
   } else {
-    return 'https://api.qujiasu.com';
+    return 'https://test.qujiasu.com';
   }
 };
 
@@ -21,7 +21,7 @@ request.interceptors.request.use(
     // 设置请求头
     config.headers['Content-Type'] = 'application/json;charset=UTF-8';
     // 设置 withCredentials
-    config.withCredentials = false;
+    config.withCredentials = true;
     // 自动携带 token
     const token = localStorage.getItem('token');
     if (token) {

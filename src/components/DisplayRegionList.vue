@@ -36,7 +36,7 @@
                 :key="city.id"
                 class="city-item"
               >
-                {{ city.cname }}（余量：{{ city.lineNum }}）
+                {{ city.cname }}（余量：{{ city.allocatableLineNum }}）
               </span>
             </div>
           </div>
